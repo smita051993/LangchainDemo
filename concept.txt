@@ -1,0 +1,42 @@
+## 10. LangChain Architecture — Big Picture
+
+```
+User Input
+    ↓
+Prompt Template  ← fills in variables
+    ↓
+LLM (Claude)     ← reasons about the task
+    ↓
+Tool Call?  ──Yes──→  Tool Execution  ──→  Back to LLM
+    ↓ No
+Output Parser    ← formats the response
+    ↓
+Final Answer → User
+```
+
+**Core components:**
+
+| Component | Role |
+|---|---|
+| `ChatAnthropic` | Connects to Claude API |
+| `ChatPromptTemplate` | Structures the prompt with variables |
+| `StrOutputParser` | Parses LLM output into plain text |
+| `Tools` | External capabilities (search, calculator, etc.) |
+| `AgentExecutor` | Runs the agent loop (Think → Act → Observe) |
+| `Memory` | Stores conversation history |
+| `Chain ( | )` | Connects components in sequence |
+
+---
+
+## 11. Summary
+
+| Concept | What It Does |
+|---|---|
+| **Basic LLM call** | Send a message to Claude, get a response |
+| **Prompt Template** | Reusable prompts with dynamic variables |
+| **Prompt Chaining** | Output of one step becomes input of next |
+| **Memory** | Persist conversation history across turns |
+| **Tool Use** | Give Claude real-world capabilities |
+| **Agent** | Claude autonomously decides which tools to use and when |
+
+---
